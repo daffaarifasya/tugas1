@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan 2 - Form Nilai</title>
+</head>
+<body>
+  <h2>Latihan 2</h2>
+
+  <label>Nama Depan:</label><br>
+  <input type="text" id="firstName"><br><br>
+
+  <label>Nama Belakang:</label><br>
+  <input type="text" id="lastName"><br><br>
+
+  <label>Nilai Angka:</label><br>
+  <input type="text" id="nilaiAngka"><br><br>
+
+  <button onclick="tampilkanHasil()">Tampilkan</button>
+
+  <h3>Hasil:</h3>
+  <p id="hasilNama"></p>
+  <p id="hasilAngka"></p>
+  <p id="hasilHuruf"></p>
+
+  <script>
+    function tampilkanHasil() {
+      const depan = document.getElementById("firstName").value.trim();
+      const belakang = document.getElementById("lastName").value.trim();
+      const nilai = parseFloat(document.getElementById("nilaiAngka").value);
+
+      let huruf = "";
+
+      if (nilai >= 85 && nilai <= 100) huruf = "A";
+      else if (nilai >= 80) huruf = "A-";
+      else if (nilai >= 75) huruf = "B+";
+      else if (nilai >= 70) huruf = "B";
+      else if (nilai >= 65) huruf = "B-";
+      else if (nilai >= 60) huruf = "C+";
+      else if (nilai >= 55) huruf = "C";
+      else if (nilai >= 40) huruf = "D";
+      else if (nilai >= 0) huruf = "E";
+      else huruf = "Nilai tidak valid";
+
+      document.getElementById("hasilNama").innerText = "Nama Lengkap: " + depan + " " + belakang;
+      document.getElementById("hasilAngka").innerText = "Nilai Angka: " + nilai;
+      document.getElementById("hasilHuruf").innerText = "Nilai Huruf: " + huruf;
+    }
+  </script>
+</body>
+</html>
